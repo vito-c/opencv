@@ -1,0 +1,77 @@
+ #!/usr/bin/env bash
+#cmake \
+#-DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+#-DCMAKE_C_COMPILER=/usr/bin/clang
+#-DCMAKE_CXX_COMPILER=/usr/bin/clang++
+#-DOPENCV_ENABLE_NONFREE=ON
+#-DOPENCV_EXTRA_MODULES_PATH=../../opencv_contrib/modules
+#-DWITH_CUDA=ON
+#-DWITH_CUDNN=ON
+#-DOPENCV_DNN_CUDA=ON
+#-DCUDA_ARCH_BIN=7.5
+#-DCUDA_ARCH_PTX=7.5
+#-DBUILD_opencv_cudaarithm=ON
+#-DBUILD_opencv_cudawarping=ON
+#..
+#
+# Use this to compile project
+# cmake -DCMAKE_C_COMPILER=/usr/bin/clang 
+# -DCMAKE_EXPORT_COMPILE_COMMANDS=ON 
+# -DCMAKE_CXX_COMPILER=/usr/bin/clang++
+# -DOPENCV_ENABLE_NONFREE=ON
+# -DWITH_IPP=ON
+# -DWITH_TBB=ON
+# -DWITH_OPENCL=ON
+# -DCMAKE_BUILD_TYPE=Debug
+# -DENABLE_LOG=OFF
+# ..
+
+# Build
+# -D CMAKE_BUILD_TYPE=Release \
+# -D CMAKE_BUILD_TYPE=Debug \
+# -D CMAKE_CXX_STANDARD=17 \
+# -D CMAKE_C_COMPILER=/usr/bin/clang \
+# -D CMAKE_CXX_COMPILER=/usr/bin/g++-13 \
+cmake \
+-D CMAKE_CXX_STANDARD=17 \
+-D CMAKE_CUDA_STANDARD=17 \
+-D CMAKE_EXPORT_COMPILE_COMMANDS=ON \
+-D CMAKE_C_COMPILER=/usr/bin/gcc-13 \
+-D CMAKE_CXX_COMPILER=/usr/bin/g++-13 \
+-D CMAKE_BUILD_TYPE=Debug \
+-D CMAKE_INSTALL_PREFIX=/usr/local \
+-D OPENCV_EXTRA_MODULES_PATH=../../opencv_contrib/modules \
+-D WITH_CUDA=ON \
+-D WITH_CUDNN=ON \
+-D CUDA_ARCH_BIN=7.5 \
+-D WITH_CUBLAS=ON \
+-D BUILD_opencv_cudaarithm=ON \
+-D BUILD_opencv_cudabgsegm=ON \
+-D BUILD_opencv_cudacodec=ON \
+-D BUILD_opencv_cudafeatures2d=ON \
+-D BUILD_opencv_cudafilters=ON \
+-D BUILD_opencv_cudaimgproc=ON \
+-D BUILD_opencv_cudalegacy=ON \
+-D BUILD_opencv_cudaobjdetect=ON \
+-D BUILD_opencv_cudaoptflow=ON \
+-D BUILD_opencv_cudastereo=ON \
+-D BUILD_opencv_cudawarping=ON \
+-D BUILD_opencv_cudev=ON \
+-D BUILD_opencv_python3=OFF \
+-D BUILD_opencv_java=OFF \
+-D BUILD_opencv_apps=ALL \
+-D BUILD_TESTS=OFF \
+-D BUILD_PERF_TESTS=OFF \
+-D BUILD_DOCS=OFF \
+-D ENABLE_FAST_MATH=1 \
+-D CUDA_FAST_MATH=1 \
+-D WITH_TBB=ON \
+-D WITH_V4L=ON \
+-D WITH_OPENGL=ON \
+-D WITH_QT=OFF \
+-D WITH_GSTREAMER=ON \
+-D WITH_FFMPEG=ON \
+-D CMAKE_INCLUDE_PATH=/opt/cuda/include \
+-D CMAKE_LIBRARY_PATH="/opt/cuda/lib64" \
+-D CMAKE_CUDA_FLAGS="-Xcompiler=-Wno-error=deprecated-declarations -Xcompiler=-Wno-deprecated-declarations" \
+..
